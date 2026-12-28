@@ -9,7 +9,7 @@ class TestEmotionDetection(unittest.TestCase):
     """"This is for running unit tests specifically against my emtion_detector method"""
 
     def test_emotion_detection(self):
-        """Handles 5 different emtion detection responses"""
+        """Handles 6 different emtion detection responses"""
         result_1 = emotion_detector("I am glad this happened")
         self.assertEqual(result_1['Response'][0]['dominant_emotion'], 'joy')
         result_2 = emotion_detector("I am really mad about this")
@@ -20,5 +20,7 @@ class TestEmotionDetection(unittest.TestCase):
         self.assertEqual(result_4['Response'][0]['dominant_emotion'], 'sadness')
         result_5 = emotion_detector("I am really afraid that this will happen")
         self.assertEqual(result_5['Response'][0]['dominant_emotion'], 'fear')
+        result_6 = emotion_detector("")
+        self.assertEqual(result_6['Message'], "Invalid text! Please try again!")
 
 unittest.main()
